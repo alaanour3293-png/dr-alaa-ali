@@ -3,103 +3,170 @@ import cfg from './site.config.js';
 import { esc, t, waLink, write, copyAssets, themeCSS, favicon, page, sitemap, robots, headersFile } from './engine/common.mjs';
 
 const DIST = 'dist';
-const P = (lang, path) => (lang === 'ar' ? path : `/en${path}`);
 const wa = (lang) => waLink(cfg, t(cfg.waMessages.header, lang));
 
-const WORK = [
-  { tag: { ar: 'متجر', en: 'Store' }, title: { ar: 'متجر الواحة', en: 'Al Waha Store' }, line: { ar: 'منتجات وسلة وطلب على واتساب', en: 'Products, cart and WhatsApp ordering' }, url: 'https://waha-store-demo.pages.dev', shot: 'store.png' },
-  { tag: { ar: 'مطعم', en: 'Restaurant' }, title: { ar: 'مطعم النخيل', en: 'Al Nakheel Restaurant' }, line: { ar: 'منيو وتوصيل وطلب أونلاين', en: 'Menu, delivery and online ordering' }, url: 'https://nakheel-restaurant-demo.pages.dev', shot: 'restaurant.png' },
-  { tag: { ar: 'عقارات', en: 'Real estate' }, title: { ar: 'مكتب الديار العقاري', en: 'Al Diyar Real Estate' }, line: { ar: 'وحدات بفلتر وصفحة لكل وحدة', en: 'Listings with filters, a page each' }, url: 'https://diyar-realestate-demo.pages.dev', shot: 'estate.png' },
-  { tag: { ar: 'معرض سيارات', en: 'Car showroom' }, title: { ar: 'معرض الطريق للسيارات', en: 'Al Tareeq Motors' }, line: { ar: 'جديد ومستعمل وفلتر واستيراد بالطلب', en: 'New, used, filters and import orders' }, url: 'https://tareeq-motors-demo.pages.dev', shot: 'cars.png' },
-  { tag: { ar: 'جيم ولياقة', en: 'Gym' }, title: { ar: 'جيم نبض', en: 'Nabd Fitness' }, line: { ar: 'حصص وجدول واشتراكات وحجز تجريبي', en: 'Classes, schedule, plans and trial booking' }, url: 'https://nabd-gym-demo.pages.dev', shot: 'gym.png' },
-  { tag: { ar: 'عيادة', en: 'Clinic' }, title: { ar: 'عيادة جلدية', en: 'Dermatology clinic' }, line: { ar: 'خدمات وحجز على واتساب', en: 'Services and WhatsApp booking' }, url: 'https://ehab-clinic-demo.pages.dev', shot: 'clinic.png' },
-  { tag: { ar: 'منصة تعليمية', en: 'Course platform' }, title: { ar: 'أكاديمية المسار', en: 'Al Masar Academy' }, line: { ar: 'كورسات ومحاضرات وتفعيل بعد الدفع', en: 'Courses, lectures, activation after payment' }, url: 'https://platform-kit-demo.pages.dev', shot: 'kit.png' },
-];
+const U = {
+  work: { ar: 'أعمالنا', en: 'Work' },
+  capabilities: { ar: 'اللي بنعمله', en: 'What we do' },
+  process: { ar: 'طريقة الشغل', en: 'How we work' },
+  packages: { ar: 'الباقات', en: 'Packages' },
+  contact: { ar: 'تواصل', en: 'Contact' },
+  open: { ar: 'افتح النموذج', en: 'Open the demo' },
+  seeWork: { ar: 'شوف الأعمال', en: 'See the work' },
+  allWork: { ar: 'كل الأعمال', en: 'All work' },
+  founder: { ar: 'المؤسس', en: 'Founder' },
+};
 
-const SERVICES = [
-  { h: { ar: 'موقع كامل باسمك في ٢٤ ساعة', en: 'A complete site under your name in 24 hours' }, p: { ar: 'صفحة لكل خدمة أو منتج، عربي وإنجليزي، طلب على واتساب، وتهيئة لمحركات البحث. بتبعت البيانات وأنا أرجعلك الموقع على دومينك.', en: 'A page per service or product, Arabic and English, WhatsApp ordering and search setup. You send the details and get the site on your domain.' } },
-  { h: { ar: 'مراجعة كود وتقرير أخطاء', en: 'Code review and a bug report' }, p: { ar: 'بقرأ الكود وأطلعلك مكان الخطأ وسببه والإصلاح، بالملف والسطر. الكود بيتسلم بعد مراجعة كاملة.', en: 'I read the code and report where it breaks, why, and the fix, by file and line. Code is handed over after a full review.' } },
-  { h: { ar: 'منصات ولوحات تحكم', en: 'Platforms and admin panels' }, p: { ar: 'كورسات، امتحانات، عضوية، وتفعيل بعد الدفع، بلوحة تحكم تضيف بيها المحتوى من غير مبرمج.', en: 'Courses, exams, memberships and activation after payment, with an admin panel you add content from without a developer.' } },
-];
-
-const CV = [
-  { h: { ar: 'الخبرة', en: 'Experience' }, p: { ar: 'مدرس فيزياء للثانوية العامة من ٢٠١٥ — شرح أونلاين وفي سناتر، ومحتوى تعليمي على فيسبوك ويوتيوب.', en: 'Thanaweya Amma physics teacher since 2015 — online and in-centre teaching, with educational content on Facebook and YouTube.' } },
-  { h: { ar: 'التعليم', en: 'Education' }, p: { ar: 'طالب في كلية الطب البيطري، جامعة كفر الشيخ (متوقع التخرج ٢٠٣١).', en: 'Veterinary medicine student, Kafr El Sheikh University (expected graduation 2031).' } },
-  { h: { ar: 'المهارات', en: 'Skills' }, p: { ar: 'بناء مواقع سريعة، HTML وCSS وJavaScript وNode، Python، تحليل الكود، وكتابة محتوى تعليمي عربي.', en: 'Fast static sites, HTML, CSS, JavaScript and Node, Python, code analysis, and Arabic educational content.' } },
-];
-
-function workCard(w, lang) {
-  return `<article class="pcard">
-  <a class="pcard-shot" href="${w.url}" target="_blank" rel="noopener" aria-label="${esc(t(w.title, lang))}">
-    <div class="shot-frame"><img src="/assets/shots/${w.shot}" alt="${esc(t(w.title, lang))}" loading="lazy" width="780" height="1488"></div>
-  </a>
-  <div class="pcard-body">
-    <span class="pcard-tag">${esc(t(w.tag, lang))}</span>
-    <h3>${esc(t(w.title, lang))}</h3>
-    <p class="pcard-line">${esc(t(w.line, lang))}</p>
-    <div class="pcard-foot"><a class="btn btn-ghost btn-sm" href="${w.url}" target="_blank" rel="noopener">${esc(t({ ar: 'افتح', en: 'Open' }, lang))}</a></div>
-  </div>
-</article>`;
-}
-function homeBody(lang) {
-  const cards = WORK.map((w) => workCard(w, lang)).join('');
-  const services = SERVICES.map((s) => `<article class="what-item"><h3>${esc(t(s.h, lang))}</h3><p>${esc(t(s.p, lang))}</p></article>`).join('');
-  const cv = CV.map((c) => `<article class="what-item"><h3>${esc(t(c.h, lang))}</h3><p>${esc(t(c.p, lang))}</p></article>`).join('');
-  return `<section class="hero hero--hub">
+function heroBody(lang) {
+  const panels = cfg.stats.map((s) => `<div class="hero-panel"><b>${esc(t(s.value, lang))}</b><span>${esc(t(s.label, lang))}</span></div>`).join('');
+  return `<section class="hero">
   <div class="container hero-inner">
     <div>
-      <span class="kicker">${esc(t({ ar: 'كفر الشيخ، مصر', en: 'Kafr El Sheikh, Egypt' }, lang))}</span>
-      <h1>${esc(t({ ar: 'د. علاء علي — ببني المواقع والمنصات اللي بتشتغل', en: 'Dr Alaa Ali — I build websites and platforms that work' }, lang))}</h1>
-      <p class="lead">${esc(t({ ar: 'مدرس فيزياء من ٢٠١٥، وببني مواقع ومنصات كاملة للشركات والعيادات والمطاعم والمتاجر. بسلّم الموقع في ٢٤ ساعة، والكود بعد مراجعة كاملة. النماذج تحت كلها شغل حقيقي، افتحها وجرّبها.', en: 'Physics teacher since 2015, and I build complete websites and platforms for companies, clinics, restaurants and shops. Sites are delivered in 24 hours, and the code after a full review. Every demo below is real work you can open and try.' }, lang))}</p>
+      <span class="kicker">${esc(t(cfg.kicker, lang))}</span>
+      <h1>${esc(t(cfg.headline.a, lang))} <em>${esc(t(cfg.headline.b, lang))}</em></h1>
+      <p class="lead">${esc(t(cfg.intro, lang))}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#work">${esc(t({ ar: 'شوف الأعمال', en: 'See the work' }, lang))}</a>
-        <a class="btn btn-wa btn-lg" href="${wa(lang)}" target="_blank" rel="noopener">${esc(t(cfg.ctaWhatsApp, lang))}</a>
+        <a class="btn btn-primary btn-lg" href="#work">${esc(t(U.seeWork, lang))}</a>
+        <a class="btn btn-ghost btn-lg" href="${wa(lang)}" target="_blank" rel="noopener">${esc(t(cfg.ctaWhatsApp, lang))}</a>
       </div>
-      <ul class="proof">
-        <li>${esc(t({ ar: 'تسليم ٢٤ ساعة', en: '24-hour delivery' }, lang))}</li>
-        <li>${esc(t({ ar: 'عربي + إنجليزي', en: 'Arabic + English' }, lang))}</li>
-        <li>${esc(t({ ar: 'مراجعة كود', en: 'Code review' }, lang))}</li>
-        <li>${esc(t({ ar: 'على دومينك', en: 'On your domain' }, lang))}</li>
-      </ul>
     </div>
+    <div class="hero-side">${panels}</div>
   </div>
-</section>
-<section class="section" id="work">
+</section>`;
+}
+
+function workBody(lang) {
+  const cards = cfg.demos.map((d) => `<article class="pcard reveal">
+    <a class="pcard-shot" href="${d.url}" target="_blank" rel="noopener" aria-label="${esc(t(d.title, lang))}">
+      <div class="shot-frame"><img src="/assets/shots/${d.shot}" alt="${esc(t(d.title, lang))}" loading="lazy" width="780" height="1488"></div>
+    </a>
+    <div class="pcard-body">
+      <span class="pcard-tag">${esc(t(d.tag, lang))}</span>
+      <h3>${esc(t(d.title, lang))}</h3>
+      <p class="pcard-line">${esc(t(d.line, lang))}</p>
+      <div class="pcard-foot"><a class="btn btn-ghost btn-sm" href="${d.url}" target="_blank" rel="noopener">${esc(t(U.open, lang))}</a></div>
+    </div>
+  </article>`).join('');
+  return `<section class="section section--tint" id="work">
   <div class="container">
-    <div class="section-head"><div><h2>${esc(t({ ar: 'أعمال حقيقية', en: 'Real work' }, lang))}</h2><p>${esc(t({ ar: 'كل واحد منها موقع كامل بلغتين، وكل صفحة فيها عنوان ووصف خاص بيها.', en: 'Each one is a complete site in two languages, with a title and description on every page.' }, lang))}</p></div></div>
+    <div class="section-head"><div><h2>${esc(t(U.work, lang))}</h2><p>${esc(t(cfg.workLead, lang))}</p></div><a class="btn btn-ghost btn-sm" href="${wa(lang)}" target="_blank" rel="noopener">${esc(t(cfg.ctaWhatsApp, lang))}</a></div>
     <div class="work-grid">${cards}</div>
   </div>
-</section>
-<section class="section section--tint" id="services">
+</section>`;
+}
+
+function capabilitiesBody(lang) {
+  const cards = cfg.capabilities.map((c, i) => `<article class="cap reveal">
+    <i>0${i + 1}</i>
+    <h3>${esc(t(c.h, lang))}</h3>
+    <p>${esc(t(c.p, lang))}</p>
+  </article>`).join('');
+  return `<section class="section" id="capabilities">
   <div class="container">
-    <div class="section-head"><div><h2>${esc(t({ ar: 'اللي بقدمه', en: 'What I do' }, lang))}</h2></div></div>
-    <div class="what-grid">${services}</div>
+    <div class="section-head"><div><h2>${esc(t(U.capabilities, lang))}</h2><p>${esc(t(cfg.capabilitiesLead, lang))}</p></div></div>
+    <div class="cap-grid">${cards}</div>
   </div>
-</section>
-<section class="section" id="cv">
+</section>`;
+}
+
+function processBody(lang) {
+  const steps = cfg.process.map((s, i) => `<article class="step reveal">
+    <b>0${i + 1}</b>
+    <h3>${esc(t(s.h, lang))}</h3>
+    <p>${esc(t(s.p, lang))}</p>
+  </article>`).join('');
+  return `<section class="section section--tint" id="process">
   <div class="container">
-    <div class="section-head"><div><h2>${esc(t({ ar: 'السيرة', en: 'CV' }, lang))}</h2></div></div>
-    <div class="what-grid">${cv}</div>
+    <div class="section-head"><div><h2>${esc(t(U.process, lang))}</h2><p>${esc(t(cfg.processLead, lang))}</p></div></div>
+    <div class="step-grid">${steps}</div>
   </div>
-</section>
-<section class="section section--tint" id="contact">
+</section>`;
+}
+
+function packagesBody(lang) {
+  const priceOf = (p) => (lang === 'ar' ? t(p.priceLabel, lang).replace(' دولار', '') : t(p.priceLabel, lang).replace('$', ''));
+  const cur = lang === 'ar' ? 'دولار' : 'USD';
+  const card = (p) => {
+    const msg = t({ ar: 'السلام عليكم، عايز باقة', en: 'Hello, I would like the package' }, lang) + ' «' + t(p.name, lang) + '» — ' + t(p.priceLabel, lang) + '.';
+    const feats = p.features.map((f) => `<li>${esc(t(f, lang))}</li>`).join('');
+    return `<article class="pk${p.main ? ' pk--main' : ''} reveal">
+      ${p.main ? `<span class="pk-flag">${esc(t({ ar: 'الأكثر طلبًا', en: 'Most clients pick this' }, lang))}</span>` : ''}
+      <h3>${esc(t(p.name, lang))}</h3>
+      <p class="pk-line">${esc(t(p.line, lang))}</p>
+      <p class="pk-price"><span class="pk-num">${esc(priceOf(p))}</span><span class="pk-cur">${cur}</span></p>
+      <ul class="pk-feats">${feats}</ul>
+      <span class="pk-deliv">${esc(t(p.delivery, lang))}</span>
+      ${p.demoUrl ? `<a class="pk-demo" href="${p.demoUrl}" target="_blank" rel="noopener">${esc(t({ ar: 'شوف النموذج الحي ↗', en: 'Open the live demo ↗' }, lang))}</a>` : ''}
+      <a class="btn ${p.main ? 'btn-primary' : 'btn-ghost'} btn-block" href="${waLink(cfg, msg)}" target="_blank" rel="noopener">${esc(t({ ar: 'اطلب الباقة على واتساب', en: 'Order this package on WhatsApp' }, lang))}</a>
+    </article>`;
+  };
+  const big = cfg.packages.filter((p) => !p.small).map(card).join('');
+  const small = cfg.packages.filter((p) => p.small).map((p) => {
+    const msg = t({ ar: 'السلام عليكم، عايز', en: 'Hello, I would like' }, lang) + ' ' + t(p.name, lang) + ' — ' + t(p.priceLabel, lang) + '.';
+    const feats = p.features.map((f) => `<li>${esc(t(f, lang))}</li>`).join('');
+    return `<div class="pk-small reveal">
+      <div><h3>${esc(t(p.name, lang))}</h3><p class="pk-line">${esc(t(p.line, lang))}</p></div>
+      <ul>${feats}</ul>
+      <p class="pk-price"><span class="pk-num">${esc(priceOf(p))}</span><span class="pk-cur">${cur}</span></p>
+      <a class="btn btn-ghost btn-sm" href="${waLink(cfg, msg)}" target="_blank" rel="noopener">${esc(t({ ar: 'اطلب المراجعة', en: 'Order the review' }, lang))}</a>
+    </div>`;
+  }).join('');
+  return `<section class="section" id="packages">
   <div class="container">
-    <div class="band">
-      <div><h2>${esc(t({ ar: 'عندك مشروع؟ كلمني', en: 'Got a project? Message me' }, lang))}</h2><p>${esc(t({ ar: 'ابعتلي على واتساب: نوع النشاط، والاسم، وأنا أرد عليك بنموذج مناسب وميعاد التسليم.', en: 'Send me a WhatsApp message with your business type and name, and I reply with a matching demo and a delivery date.' }, lang))}</p></div>
-      <a class="btn btn-wa btn-lg" href="${wa(lang)}" target="_blank" rel="noopener">${esc(t(cfg.ctaWhatsApp, lang))}</a>
+    <div class="section-head"><div><h2>${esc(t(U.packages, lang))}</h2><p>${esc(t(cfg.packagesLead, lang))}</p></div></div>
+    <div class="pk-grid">${big}</div>
+    ${small}
+  </div>
+</section>`;
+}
+
+function contactBody(lang) {
+  const stats = cfg.stats.map((s) => `<div class="stat"><b>${esc(t(s.value, lang))}</b><span>${esc(t(s.label, lang))}</span></div>`).join('');
+  return `<section class="section section--tint" id="contact">
+  <div class="container">
+    <div class="stats reveal">${stats}</div>
+    <div class="band reveal" style="margin-top:34px">
+      <div>
+        <h2>${esc(t(cfg.contactTitle, lang))}</h2>
+        <p>${esc(t(cfg.contactLead, lang))}</p>
+        <div class="founder">
+          <span class="founder-mark" aria-hidden="true">م</span>
+          <p><strong>${esc(t(cfg.founder.name, lang))} — ${esc(t(U.founder, lang))}</strong>${esc(t(cfg.founder.line, lang))}</p>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <a class="btn btn-primary btn-lg" href="${wa(lang)}" target="_blank" rel="noopener">${esc(t(cfg.ctaWhatsApp, lang))}</a>
+        <a class="btn btn-ghost btn-lg" href="mailto:${cfg.email}">${esc(cfg.email)}</a>
+      </div>
     </div>
   </div>
 </section>`;
 }
 
+function channelsBody(lang) {
+  const items = cfg.channels.filter((c) => c.url);
+  const cards = items.map((c) => `<a class="ch reveal" href="${c.url}" target="_blank" rel="noopener">
+    <span class="ch-name">${esc(c.name)}</span>
+    <span class="ch-line">${esc(t(c.line, lang))}</span>
+    <span class="ch-arrow" aria-hidden="true">↗</span>
+  </a>`).join('');
+  return `<section class="section" id="hire">
+  <div class="container">
+    <div class="section-head"><div><h2>${esc(t({ ar: 'اطلب من أي منصة', en: 'Hire us anywhere' }, lang))}</h2><p>${esc(t({ ar: 'نفس الشغل، على المنصة اللي تريحك. كل لينك هنا حساب موثّق بنفس الأعمال.', en: 'The same work, on whichever platform suits you. Every link here is a verified account with the same projects.' }, lang))}</p></div></div>
+    <div class="ch-grid">${cards}</div>
+  </div>
+</section>`;
+}
+
+function homeBody(lang) {
+  return heroBody(lang) + workBody(lang) + capabilitiesBody(lang) + processBody(lang) + packagesBody(lang) + channelsBody(lang) + contactBody(lang);
+}
+
 const pages = [
   {
     key: 'home', pathAr: '/', pathEn: '/en/',
-    title: { ar: 'د. علاء علي — مواقع ومنصات جاهزة في ٢٤ ساعة', en: 'Dr Alaa Ali — websites and platforms ready in 24 hours' },
-    desc: {
-      ar: 'د. علاء علي، كفر الشيخ: ببني مواقع ومنصات كاملة للشركات والعيادات والمطاعم والمتاجر، وأراجع الكود وأطلع الأخطاء. نماذج حقيقية تقدر تفتحها.',
-      en: 'Dr Alaa Ali, Kafr El Sheikh: complete websites and platforms for companies, clinics, restaurants and shops, plus code review and bug reports. Real demos you can open.',
-    },
+    title: cfg.seo.title,
+    desc: cfg.seo.desc,
     body: homeBody,
   },
 ];

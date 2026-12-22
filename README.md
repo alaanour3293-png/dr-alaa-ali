@@ -1,15 +1,15 @@
 <div dir="rtl">
 
-# الموقع الشخصي — السيرة الذاتية والأعمال في لينك واحد بدل ملف PDF
+# موقع الاستوديو — صفحة واحدة بلغتين، من نفس النظام اللي بنسلّمه
 
-**النموذج المباشر:** https://dr-alaa-ali.pages.dev
+**النسخة المباشرة:** https://dr-alaa-ali.pages.dev
 
-موقع شخصي بيلخّص السيرة والأعمال: مدرس فيزياء من ٢٠١٥، وبيبني مواقع ومنصات جاهزة في ٢٤ ساعة، مع مراجعة كود، والنماذج كلها قابلة للفتح.
+موقع مَدار نفسه: صفحة واحدة فيها اللي بنعمله، طريقة الشغل، الأعمال، الباقات، والتواصل. المؤسس د. علاء علي، مدرس فيزياء من ٢٠١٥، وبيبني كل مشروع هنا بنفسه.
 
 ## إيه اللي جواه
 
-- السيرة والتعليم والمهارات والخدمات في صفحة واحدة.
-- سبع بطاقات أعمال، كل واحدة بصورة ولينك مباشر للنموذج.
+- صفحة واحدة: مقدمة، الأعمال، اللي بنعمله، طريقة الشغل، الباقات، تواصل.
+- عشر بطاقات أعمال، كل واحدة بصورة من الموبايل ولينك مباشر بيفتح النموذج.
 - زر واتساب جاهز برسالة مكتوبة، وزر اتصال.
 - عربي/إنجليزي مع RTL وLTR وتهيئة كاملة للبحث.
 
@@ -35,7 +35,7 @@ npx wrangler pages deploy dist --project-name dr-alaa-ali
 
 ## صورة
 
-![الموقع الشخصي على الموبايل](preview.png)
+![موقع مَدار على الموبايل](preview.png)
 
 </div>
 
@@ -43,17 +43,17 @@ npx wrangler pages deploy dist --project-name dr-alaa-ali
 
 ## English
 
-# Personal site — CV and work in one link instead of a PDF
+# The studio site — one page in two languages, built on the system we hand over
 
-**Live demo:** https://dr-alaa-ali.pages.dev
+**Live:** https://dr-alaa-ali.pages.dev
 
-A personal site that sums up the CV and the work: a physics teacher since 2015 who builds ready websites and platforms in 24 hours, with code review, and every demo openable.
+The Madar site itself: one page with what we do, how we work, the work, the packages and the contact. Founded by Dr Alaa Ali, a physics teacher since 2015, who builds every project here himself.
 
 ### What is in it
 
-- CV, education, skills and services on one page.
-- Seven work cards, each with a screenshot and a direct link to the demo.
-- A WhatsApp button with the message written, and click-to-call.
+- One page: intro, work, what we do, how we work, packages, contact.
+- Ten work cards, each with a phone screenshot and a direct link that opens the demo.
+- A WhatsApp button with the message already written, and click-to-call.
 - Arabic/English with RTL and LTR, and full search setup.
 
 ### The one-config-file idea
@@ -78,7 +78,7 @@ npx wrangler pages deploy dist --project-name dr-alaa-ali
 
 ### Preview
 
-![Personal site on a phone](preview.png)
+![The Madar site on a phone](preview.png)
 
 ---
 
