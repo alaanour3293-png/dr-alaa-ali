@@ -14,7 +14,7 @@ export default {
   phoneDisplay: '0103 293 1800',
   whatsapp: '201032931800',
   email: 'alaanour3293@gmail.com',
-  address: { ar: 'كفر الشيخ، مصر', en: 'Kafr El Sheikh, Egypt' },
+  address: { ar: 'مصر', en: 'Egypt' },
   hoursShort: { ar: 'الرد على واتساب من ١٠ص لـ١٠م', en: 'WhatsApp replies 10am-10pm' },
   currency: { ar: 'ج.م', en: 'EGP' },
   theme: {
@@ -48,7 +48,7 @@ export default {
       en: 'Madar is a technology studio building bilingual websites and platforms with WhatsApp ordering and search setup. A site built from our ready demos is delivered in 24 hours; a platform, store or booking system gets a delivery date agreed in the quote. Ten live products you can open and try.',
     },
   },
-  kicker: { ar: 'استوديو تقنية · كفر الشيخ، مصر', en: 'Technology studio · Kafr El Sheikh, Egypt' },
+  kicker: { ar: 'استوديو تقنية · مصر', en: 'Technology studio · Egypt' },
   headline: { a: { ar: 'مواقع ومنصات جاهزة،', en: 'Websites and platforms,' }, b: { ar: 'بجودة استوديو.', en: 'built to a studio standard.' } },
   intro: {
     ar: 'بنبني منتج رقمي كامل: صفحات حقيقية، عربي وإنجليزي، طلب على واتساب، وتهيئة لمحركات البحث. تختار النموذج، بنبني نسختك باسمك على دومينك. الموقع من نموذج جاهز بيتسلم في ٢٤ ساعة، والمنصة أو نظام الحجز بموعد مكتوب في العرض.',
