@@ -44,8 +44,8 @@ export default {
   seo: {
     title: { ar: 'مَدار — استوديو تقنية: موقعك جاهز في ٢٤ ساعة من نموذج جاهز', en: 'Madar — a technology studio: your site ready in 24 hours from a ready demo' },
     desc: {
-      ar: 'مَدار استوديو تقنية بيبني مواقع ومنصات بلغتين، بطلب على واتساب وتهيئة بحث. الموقع من نماذجنا الجاهزة بيتسلم في ٢٤ ساعة، والمنصة أو المتجر أو نظام الحجز بموعد بنتفق عليه في العرض. عشرة منتجات حية تقدر تفتحها وتجربها.',
-      en: 'Madar is a technology studio building bilingual websites and platforms with WhatsApp ordering and search setup. A site built from our ready demos is delivered in 24 hours; a platform, store or booking system gets a delivery date agreed in the quote. Ten live products you can open and try.',
+      ar: 'مَدار استوديو تقنية بيبني مواقع ومنصات بلغتين، بطلب على واتساب وتهيئة بحث. الموقع من نماذجنا الجاهزة بيتسلم في ٢٤ ساعة، والمنصة أو المتجر أو نظام الحجز بموعد بنتفق عليه في العرض. نماذج حية تقدر تفتحها وتجربها.',
+      en: 'Madar is a technology studio building bilingual websites and platforms with WhatsApp ordering and search setup. A site built from our ready demos is delivered in 24 hours; a platform, store or booking system gets a delivery date agreed in the quote. Live demos you can open and try.',
     },
   },
   kicker: { ar: 'استوديو تقنية · مصر', en: 'Technology studio · Egypt' },
@@ -55,7 +55,7 @@ export default {
     en: 'We build the whole digital product: real pages, Arabic and English, WhatsApp ordering and search setup. You pick a demo, we build your version under your name on your domain. A site from a ready demo is delivered in 24 hours; a platform or a booking system gets a delivery date written into the quote.',
   },
   stats: [
-    { value: { ar: '١٠', en: '10' }, label: { ar: 'منتجات حية', en: 'live products' } },
+    { value: { ar: 'حي', en: 'Live' }, label: { ar: 'كل مشروع تقدر تفتحه وتجرّبه', en: 'every project you can open and try' } },
     { value: { ar: '٦', en: '6' }, label: { ar: 'قطاعات', en: 'verticals' } },
     { value: { ar: '٢٤ ساعة', en: '24h' }, label: { ar: 'للمواقع من نماذجنا', en: 'for sites from our demos' } },
     { value: { ar: '٢', en: '2' }, label: { ar: 'لغتان في كل موقع', en: 'languages per site' } },
