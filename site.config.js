@@ -184,8 +184,8 @@ export default {
   founder: {
     name: { ar: 'د. علاء علي', en: 'Dr Alaa Ali' },
     line: {
-      ar: ' مدرس فيزياء من ٢٠١٥، وبيبني كل مشروع هنا بنفسه من أول سطر لآخر مراجعة.',
-      en: ' A physics teacher since 2015, who builds every project here himself, from the first line to the last review.',
+      ar: ' أسّس مَدار، وكل مشروع هنا بيتصمّم ويتبني ويتراجع جوه الاستوديو قبل التسليم.',
+      en: ' Founded Madar. Every project here is designed, built and reviewed in the studio before delivery.',
     },
   },
   channels: [
@@ -231,8 +231,8 @@ export default {
       url: 'https://dr-alaa-ali.pages.dev', shot: 'personal.png' },
   ],
   footerAbout: {
-    ar: 'مَدار استوديو تقنية: بنبني مواقع ومنصات بلغتين، بطلب على واتساب وتهيئة بحث. الموقع من نماذجنا الجاهزة بيتسلم في ٢٤ ساعة، والمنصات بموعد في العرض. كل مشروع مكتوب ومُراجع على يد المؤسس.',
-    en: 'Madar is a technology studio: bilingual websites and platforms with WhatsApp ordering and search setup. A site from our ready demos is delivered in 24 hours; platforms get a date in the quote. Every project is written and reviewed by the founder.',
+    ar: 'مَدار استوديو تقنية: بنبني مواقع ومنصات بلغتين، بطلب على واتساب وتهيئة بحث. الموقع من نماذجنا الجاهزة بيتسلم في ٢٤ ساعة، والمنصات بموعد في العرض. كل مشروع بيتكتب ويتراجع جوه الاستوديو قبل التسليم.',
+    en: 'Madar is a technology studio: bilingual websites and platforms with WhatsApp ordering and search setup. A site from our ready demos is delivered in 24 hours; platforms get a date in the quote. Every project is designed, built and reviewed in the studio before delivery.',
   },
   footerNote: { ar: 'الأسعار والصور في النماذج للعرض، وبتتغير في النسخة النهائية ببياناتك', en: 'Prices and photos in the demos are placeholders and change to your data in the final version' },
 };
