@@ -4,7 +4,7 @@
 
 **النسخة المباشرة:** https://dr-alaa-ali.pages.dev
 
-موقع مَدار نفسه: صفحة واحدة فيها اللي بنعمله، طريقة الشغل، الأعمال، الباقات، والتواصل. المؤسس د. علاء علي، مدرس فيزياء من ٢٠١٥، وبيبني كل مشروع هنا بنفسه.
+موقع مَدار نفسه: صفحة واحدة فيها اللي بنعمله، طريقة الشغل، الأعمال، الباقات، والتواصل. مَدار استوديو برمجي مصري أسسه علاء علي، بيصمّم ويبني ويسلّم أنظمة جاهزة للشركات الصغيرة والمتوسطة.
 
 ## إيه اللي جواه
 
@@ -47,7 +47,7 @@ npx wrangler pages deploy dist --project-name dr-alaa-ali
 
 **Live:** https://dr-alaa-ali.pages.dev
 
-The Madar site itself: one page with what we do, how we work, the work, the packages and the contact. Founded by Dr Alaa Ali, a physics teacher since 2015, who builds every project here himself.
+The Madar site itself: one page with what we do, how we work, the work, the packages and the contact. Founded by Alaa Ali. Madar is a software studio that designs, builds and delivers ready business systems for small and mid-sized companies.
 
 ### What is in it
 
